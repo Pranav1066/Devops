@@ -1,0 +1,27 @@
+# Core Framework
+agno>=0.1.0
+
+# Web Framework & UI
+streamlit>=1.28.0
+uvicorn>=0.24.0
+fastapi>=0.104.0
+
+# API & HTTP
+requests>=2.31.0
+
+# Environment & Configuration
+python-dotenv>=1.0.0
+
+# Google AI Integration
+google-generativeai>=0.3.0
+
+# Database
+# sqlite3  # Built-in with Python - no need to install
+
+# Logging & Utilities
+python-json-logger>=2.0.7
+
+# Development Tools (optional)
+pytest>=7.4.0
+black>=23.10.0
+flake8>=6.1.0

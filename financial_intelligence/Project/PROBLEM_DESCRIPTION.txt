@@ -1,0 +1,913 @@
+================================================================================
+                  FINANCIAL INTELLIGENCE SYSTEM
+         AI-Powered Portfolio Analysis & Investment Planning
+================================================================================
+
+PROBLEM STATEMENT
+================================================================================
+
+Problem Overview:
+Managing personal finances and investment portfolios is complex and requires
+expertise in multiple areas including portfolio analysis, risk assessment,
+investment strategy, and financial planning. Individual investors often lack
+the knowledge and tools to make informed decisions about their wealth management.
+
+Key Challenges:
+1. Portfolio Analysis - Difficulty in evaluating current investments and
+   understanding asset allocation, risk exposure, and performance metrics
+
+2. Investment Strategy - Challenge in creating personalized investment
+   strategies aligned with financial goals and risk tolerance
+
+3. Progress Tracking - Inability to effectively monitor progress toward
+   financial goals and identify areas requiring attention
+
+4. Financial Recommendations - Lack of actionable insights for tax
+   optimization, debt management, and wealth building
+
+5. Risk Assessment - Limited understanding of portfolio risk, stress testing,
+   and hedge strategies
+
+Solution Approach:
+Develop an AI-powered financial intelligence system using Google Gemini 2.0
+Flash through the Agno framework to provide comprehensive portfolio analysis,
+personalized investment strategies, financial progress tracking, and actionable
+recommendations through an interactive Streamlit web interface.
+
+Target Users:
+- Individual investors managing personal portfolios
+- Financial advisors seeking analytical tools
+- Wealth management professionals
+- Retirement planners
+
+
+================================================================================
+                         PROJECT FILE STRUCTURE
+================================================================================
+
+Project Root: C:\Agno\financial_intelligence\Project
+
+Financial_Intelligence_Project/
+|
++-- config.py                          (System configuration and settings)
++-- main.py                            (Main Streamlit application entry point)
++-- streamlit_ui.py                    (Legacy Streamlit UI components)
++-- tests.py                           (Pytest test suite - 10 test cases)
++-- requirements.txt                   (Python dependencies)
++-- .env                               (Environment variables - API keys)
++-- financial.db                       (SQLite database)
+|
++-- agents/                            (AI Agent modules)
+|   +-- __init__.py
+|   +-- portfolio_assessment_agent.py (AI portfolio analyzer)
+|   +-- investment_strategy_agent.py  (AI strategy recommender)
+|   +-- financial_progress_agent.py   (AI progress tracker)
+|   +-- financial_recommendation_agent.py (AI advisor)
+|   +-- orchestrator.py               (Multi-agent coordinator)
+|
++-- utils/                             (Utility modules)
+|   +-- __init__.py
+|   +-- database.py                   (Database operations)
+|   +-- logger.py                     (Logging configuration)
+|   +-- validators.py                 (Input validation)
+|
++-- human_intervention/                (Human-in-loop features)
+    +-- __init__.py
+    +-- approval_manager.py           (Approval workflows)
+    +-- feedback_handler.py           (User feedback processing)
+
+
+================================================================================
+                      FILES AND THEIR PURPOSES
+================================================================================
+
+------------------------------------------------------------------------------
+1. config.py
+------------------------------------------------------------------------------
+Purpose:
+Central configuration file for the entire application containing all settings,
+API keys, and environment variables.
+
+Important Components:
+
+Class: Settings
+  Attributes:
+    - GEMINI_API_KEY: str (Google Gemini API authentication key)
+    - AGENT_MODEL: str (AI model identifier - "gemini-2.0-flash")
+    - API_PORT: int (API server port - default 8084)
+    - API_HOST: str (API server host - default "localhost")
+    - DB_FILE: str (SQLite database filename)
+    - DEBUG: bool (Debug mode flag)
+    - LOG_LEVEL: str (Logging level)
+    - APP_NAME: str (Application name)
+    - APP_VERSION: str (Version number)
+
+Usage:
+  from config import settings
+  api_key = settings.GEMINI_API_KEY
+
+
+------------------------------------------------------------------------------
+2. main.py
+------------------------------------------------------------------------------
+Purpose:
+Main Streamlit application providing interactive web interface for financial
+analysis with multiple features including portfolio assessment, risk analysis,
+calculators, and performance analytics.
+
+Important Functions:
+
+Function: get_sample_client_data(client_id: str) -> Dict
+  Parameters:
+    - client_id: Client identifier (CLIENT001, CLIENT002, CLIENT003)
+  Returns: Dictionary containing client profile information
+  Purpose: Generate sample client data for demonstration
+
+Function: get_sample_portfolio(client_id: str) -> Dict
+  Parameters:
+    - client_id: Client identifier
+  Returns: Dictionary with portfolio holdings and financial metrics
+  Purpose: Generate sample portfolio data with assets and liabilities
+
+Function: get_sample_strategy(client_id: str) -> Dict
+  Parameters:
+    - client_id: Client identifier
+  Returns: Dictionary with investment strategy recommendations
+  Purpose: Generate sample investment strategy with allocation
+
+Function: render_streamlit_ui() -> None
+  Parameters: None
+  Returns: None
+  Purpose: Render complete Streamlit user interface with all pages
+
+Function: run_api_server() -> None
+  Parameters: None
+  Returns: None
+  Purpose: Launch FastAPI server using uvicorn
+
+Function: run_cli() -> None
+  Parameters: None
+  Returns: None
+  Purpose: Launch command-line interface for financial operations
+
+Function: main() -> None
+  Parameters: None
+  Returns: None
+  Purpose: Main entry point handling interface selection
+
+
+------------------------------------------------------------------------------
+3. agents/portfolio_assessment_agent.py
+------------------------------------------------------------------------------
+Purpose:
+AI agent for comprehensive portfolio analysis using Google Gemini 2.0 Flash
+to evaluate investments, assess risk, and provide recommendations.
+
+Important Components:
+
+Object: portfolio_assessment_agent
+  Type: Agent (Agno framework)
+  Model: Gemini(id="gemini-2.0-flash")
+  Capabilities:
+    - Evaluate asset allocation across stocks, bonds, real estate, crypto
+    - Assess portfolio diversification and concentration risk
+    - Analyze risk-return profile vs benchmarks
+    - Calculate Sharpe ratio, beta, volatility
+    - Identify underperforming and outperforming assets
+    - Evaluate sector and geographic exposure
+    - Provide rebalancing recommendations
+
+  Instructions: Comprehensive portfolio analysis guidelines
+  Debug: True (enabled for detailed logging)
+
+
+------------------------------------------------------------------------------
+4. agents/investment_strategy_agent.py
+------------------------------------------------------------------------------
+Purpose:
+AI agent for creating personalized investment strategies based on client
+goals, risk tolerance, and financial situation.
+
+Important Components:
+
+Object: investment_strategy_agent
+  Type: Agent (Agno framework)
+  Model: Gemini(id="gemini-2.0-flash")
+  Capabilities:
+    - Assess financial goals (retirement, wealth building, education)
+    - Evaluate time horizon and liquidity needs
+    - Determine risk tolerance and psychological profile
+    - Recommend optimal asset allocation
+    - Suggest specific investment vehicles (ETFs, mutual funds, stocks)
+    - Create phased investment approach
+    - Define rebalancing schedules
+    - Provide risk mitigation strategies
+
+
+------------------------------------------------------------------------------
+5. agents/financial_progress_agent.py
+------------------------------------------------------------------------------
+Purpose:
+AI agent for tracking financial progress, monitoring goals, and analyzing
+wealth accumulation patterns.
+
+Important Components:
+
+Object: financial_progress_agent
+  Type: Agent (Agno framework)
+  Model: Gemini(id="gemini-2.0-flash")
+  Capabilities:
+    - Track progress toward all financial goals
+    - Calculate savings rate and accumulation velocity
+    - Monitor spending patterns
+    - Analyze income growth and career progression
+    - Evaluate net worth growth trajectory
+    - Identify financial milestones achieved
+    - Assess on-track status for each goal
+    - Highlight areas needing attention
+
+
+------------------------------------------------------------------------------
+6. agents/financial_recommendation_agent.py
+------------------------------------------------------------------------------
+Purpose:
+AI agent providing personalized financial recommendations for wealth
+optimization and goal achievement.
+
+Important Components:
+
+Object: financial_recommendation_agent
+  Type: Agent (Agno framework)
+  Model: Gemini(id="gemini-2.0-flash")
+  Capabilities:
+    - Analyze comprehensive financial profile
+    - Identify tax optimization opportunities
+    - Recommend debt management strategies
+    - Suggest insurance and protection strategies
+    - Advise on emergency fund sizing
+    - Recommend investment allocation adjustments
+    - Suggest retirement planning improvements
+    - Provide spending optimization tips
+
+
+------------------------------------------------------------------------------
+7. agents/orchestrator.py
+------------------------------------------------------------------------------
+Purpose:
+Coordinates all AI agents to provide comprehensive financial analysis by
+routing requests to appropriate agents and managing multi-agent workflows.
+
+Important Components:
+
+Class: FinancialOrchestrator
+  Attributes:
+    - portfolio_assessment_agent: Agent instance
+    - investment_strategy_agent: Agent instance
+    - financial_progress_agent: Agent instance
+    - financial_recommendation_agent: Agent instance
+
+  Method: assess_portfolio(portfolio_data: Dict[str, Any]) -> Dict[str, Any]
+    Parameters:
+      - portfolio_data: Portfolio details and holdings
+    Returns: Complete portfolio assessment analysis
+    Purpose: Orchestrate comprehensive portfolio assessment
+
+  Method: get_financial_progress(client_data: Dict[str, Any]) -> Dict[str, Any]
+    Parameters:
+      - client_data: Financial profile and historical data
+    Returns: Financial progress analysis
+    Purpose: Get client financial progress tracking
+
+  Method: get_investment_strategy(client_data: Dict[str, Any]) -> Dict[str, Any]
+    Parameters:
+      - client_data: Client profile and financial situation
+    Returns: Investment strategy recommendation
+    Purpose: Generate personalized investment strategy
+
+  Method: get_financial_recommendations(client_data: Dict[str, Any]) -> Dict[str, Any]
+    Parameters:
+      - client_data: Comprehensive financial profile
+    Returns: Financial recommendations
+    Purpose: Get personalized financial advice
+
+Object: orchestrator
+  Type: FinancialOrchestrator (Singleton instance)
+  Purpose: Global orchestrator instance for agent coordination
+
+
+------------------------------------------------------------------------------
+8. utils/database.py
+------------------------------------------------------------------------------
+Purpose:
+Database operations module for SQLite database interactions including
+query execution and data management.
+
+Important Functions:
+
+Function: execute_query(query: str, params: tuple = ()) -> List[Dict]
+  Parameters:
+    - query: SQL query string
+    - params: Query parameters (optional)
+  Returns: List of dictionaries with query results
+  Purpose: Execute SELECT queries and return results
+
+Function: execute_insert(query: str, params: tuple = ()) -> int
+  Parameters:
+    - query: SQL INSERT statement
+    - params: Insert parameters
+  Returns: ID of inserted row
+  Purpose: Execute INSERT queries and return last row ID
+
+
+------------------------------------------------------------------------------
+9. utils/logger.py
+------------------------------------------------------------------------------
+Purpose:
+Logging configuration module for structured logging throughout the application
+using JSON format for easy parsing and analysis.
+
+Important Functions:
+
+Function: setup_logger(name: str) -> logging.Logger
+  Parameters:
+    - name: Logger name (typically __name__)
+  Returns: Configured logger instance
+  Purpose: Create and configure logger with JSON formatting
+
+
+------------------------------------------------------------------------------
+10. utils/validators.py
+------------------------------------------------------------------------------
+Purpose:
+Input validation module ensuring data integrity and security across the
+application with validation functions for different data types.
+
+Important Functions:
+
+Function: validate_email(email: str) -> Tuple[bool, str]
+  Parameters:
+    - email: Email address string
+  Returns: Tuple of (is_valid: bool, error_message: str)
+  Purpose: Validate email address format
+
+Function: validate_client_data(data: Dict) -> Tuple[bool, str]
+  Parameters:
+    - data: Client data dictionary
+  Returns: Tuple of (is_valid: bool, error_message: str)
+  Purpose: Validate client profile data
+
+Function: validate_portfolio_data(data: Dict) -> Tuple[bool, str]
+  Parameters:
+    - data: Portfolio data dictionary
+  Returns: Tuple of (is_valid: bool, error_message: str)
+  Purpose: Validate portfolio holdings data
+
+Function: validate_financial_goal(data: Dict) -> Tuple[bool, str]
+  Parameters:
+    - data: Financial goal data dictionary
+  Returns: Tuple of (is_valid: bool, error_message: str)
+  Purpose: Validate financial goal information
+
+Function: validate_numeric(value: float, min_val: float = None,
+                          max_val: float = None) -> Tuple[bool, str]
+  Parameters:
+    - value: Numeric value to validate
+    - min_val: Minimum allowed value (optional)
+    - max_val: Maximum allowed value (optional)
+  Returns: Tuple of (is_valid: bool, error_message: str)
+  Purpose: Validate numeric values within range
+
+
+------------------------------------------------------------------------------
+11. tests.py
+------------------------------------------------------------------------------
+Purpose:
+Pytest test suite containing 10 comprehensive test cases validating core
+functionality, calculations, and data integrity.
+
+Test Classes and Methods:
+
+Class: TestSampleData
+  test_client_data_client001()
+    Purpose: Validate CLIENT001 data (name, age, income, risk tolerance)
+
+  test_portfolio_calculations()
+    Purpose: Test portfolio financial calculations
+
+  test_strategy_allocation()
+    Purpose: Test investment strategy allocation totals 100%
+
+Class: TestRiskAnalysisCalculations
+  test_stress_test_calculation()
+    Purpose: Validate stress testing formula accuracy
+
+  test_risk_tolerance_scoring()
+    Purpose: Test conservative vs aggressive risk scoring
+
+  test_hedge_protection_calculation()
+    Purpose: Test hedge strategy protection level calculation
+
+Class: TestFinancialCalculators
+  test_retirement_calculator_basic()
+    Purpose: Test retirement projection calculations
+
+  test_loan_calculator()
+    Purpose: Test loan payment calculations
+
+Class: TestScenarioAnalysis
+  test_recession_scenario()
+    Purpose: Test recession impact analysis
+
+  test_boom_scenario()
+    Purpose: Test economic boom impact analysis
+
+
+================================================================================
+                     RUNNING COMMANDS AND USAGE
+================================================================================
+
+------------------------------------------------------------------------------
+SETUP AND INSTALLATION
+------------------------------------------------------------------------------
+
+Step 1: Install Dependencies
+Command:
+  pip install -r requirements.txt
+
+Description: Installs all required Python packages including Streamlit, Agno,
+Google Generative AI, pytest, pandas, numpy, and other dependencies.
+
+
+Step 2: Configure Environment Variables
+Command:
+  echo "GEMINI_API_KEY=your_api_key_here" > .env
+
+Description: Create .env file with Google Gemini API key for AI agent access.
+
+
+Step 3: Verify Installation
+Command:
+  python -c "import streamlit; import agno; print('Setup complete')"
+
+Description: Verify all core dependencies are installed correctly.
+
+
+------------------------------------------------------------------------------
+RUNNING THE APPLICATION
+------------------------------------------------------------------------------
+
+Method 1: Launch Streamlit Web Interface (Primary)
+Command:
+  streamlit run main.py
+
+Description: Launches interactive web interface on http://localhost:8501
+Features Available:
+  - Dashboard with financial metrics
+  - Portfolio Assessment
+  - Investment Strategy
+  - Financial Report
+  - Recommendations
+  - Tools & Calculators (5 calculators)
+  - Performance Analytics
+  - Risk Analysis
+
+
+Method 2: Launch with Command Line Interface
+Command:
+  python main.py --cli
+
+Description: Launches command-line interface with menu options
+Menu Options:
+  1. Portfolio Assessment
+  2. Investment Strategy
+  3. Financial Report
+  4. Get Recommendations
+  5. Exit
+
+
+Method 3: Launch API Server
+Command:
+  python3 main.py --api
+
+Description: Starts FastAPI server on http://localhost:8000 with auto-reload
+
+
+Method 4: View Help and Options
+Command:
+  python3 main.py --help
+
+Description: Display all available command-line options
+
+
+Method 5: Show Version
+Command:
+  python3 main.py --version
+
+Description: Display application version (1.0.0)
+
+
+------------------------------------------------------------------------------
+RUNNING TESTS
+------------------------------------------------------------------------------
+
+Command 1: Run All Tests
+  pytest tests.py -v
+
+Description: Execute all 10 test cases with verbose output
+Expected Output: 10 passed, 1 warning in ~1 second
+
+
+Command 2: Generate HTML Test Report
+  pytest tests.py -v --html=test_report.html --self-contained-html
+
+Description: Run tests and generate HTML report file
+Output File: test_report.html (viewable in browser)
+
+
+Command 3: Run Specific Test Class
+  pytest tests.py::TestRiskAnalysisCalculations -v
+
+Description: Run only risk analysis tests
+
+
+Command 4: Run Single Test
+  pytest tests.py::TestFinancialCalculators::test_retirement_calculator_basic -v
+
+Description: Run specific test case
+
+
+Command 5: Show Test Coverage
+  pytest tests.py --collect-only -q
+
+Description: List all test cases without running them
+
+
+------------------------------------------------------------------------------
+DATABASE OPERATIONS
+------------------------------------------------------------------------------
+
+Command: Initialize Database
+  python -c "from utils.database import execute_query;
+             execute_query('SELECT 1')"
+
+Description: Test database connectivity
+
+
+------------------------------------------------------------------------------
+AI AGENT USAGE (PROGRAMMATIC)
+------------------------------------------------------------------------------
+
+Example 1: Use Portfolio Assessment Agent
+  from agents.portfolio_assessment_agent import portfolio_assessment_agent
+  response = portfolio_assessment_agent.run("Analyze portfolio with
+             60% stocks, 30% bonds, 10% real estate")
+
+Example 2: Use Investment Strategy Agent
+  from agents.investment_strategy_agent import investment_strategy_agent
+  response = investment_strategy_agent.run("Create strategy for
+             35-year-old with moderate risk tolerance")
+
+Example 3: Use Orchestrator
+  from agents.orchestrator import orchestrator
+  result = orchestrator.assess_portfolio(portfolio_data)
+
+
+================================================================================
+                        APPLICATION OUTPUT
+================================================================================
+
+------------------------------------------------------------------------------
+STREAMLIT WEB INTERFACE OUTPUT
+------------------------------------------------------------------------------
+
+URL: http://localhost:8501
+
+Page 1: Dashboard
+  Visual Elements:
+    - Animated gradient title with purple theme
+    - Alert notifications (rebalancing, opportunities, tax savings)
+    - 4 key metrics cards (Total Assets, Net Worth, Annual Income, Debt Ratio)
+    - 4 interactive tabs:
+      Tab 1 - Overview: Asset distribution table, Financial health score
+      Tab 2 - Performance: YTD returns chart, Benchmark comparison
+      Tab 3 - Allocations: Holdings table, Allocation breakdown
+      Tab 4 - Insights: Key insights cards, Action items
+
+  Sample Output Values:
+    Total Assets: $450,000 (up 5.2%)
+    Net Worth: $330,000 (up 6.8%)
+    Annual Income: $150,000
+    Debt Ratio: 26.7% (down 1.2%)
+    Financial Health Score: 78/100
+
+
+Page 2: Portfolio Assessment
+  Output Sections:
+    - Portfolio summary with 3 metrics
+    - Holdings table with 4 asset classes
+    - Bar chart visualization of allocations
+    - Assessment summary with scores:
+      * Diversification Score: 8.5/10
+      * Risk Profile: Appropriate for moderate risk
+      * Liquidity: Good - 40% in liquid assets
+
+
+Page 3: Investment Strategy
+  Output Sections:
+    - Strategy name: "Balanced Growth Portfolio"
+    - Asset allocation chart (Equities 65%, Fixed Income 25%, Alternatives 10%)
+    - Strategy details: Expected Return 7-9% annually
+    - 4 recommended actions with specific steps
+
+
+Page 4: Financial Report
+  Output Sections:
+    - Executive summary with client details
+    - Financial overview with 3 metrics showing deltas
+    - Key recommendations (5 actionable items)
+
+
+Page 5: Recommendations
+  Output Sections:
+    - Short-term recommendations (0-6 months)
+    - Medium-term recommendations (6-18 months)
+    - Long-term recommendations (2+ years)
+
+
+Page 6: Tools & Calculators
+  Calculator 1 - Retirement Calculator:
+    Input: Current savings, annual contribution, return rate, years
+    Output: Projected retirement savings, inflation-adjusted amount
+    Example: $100,000 grows to $1,044,946 in 20 years at 7% return
+
+  Calculator 2 - Investment Return Calculator:
+    Input: Initial investment, monthly contribution, years, return rate
+    Output: Total invested, final value, total gain with percentage
+
+  Calculator 3 - Loan Calculator:
+    Input: Loan amount, interest rate, loan term
+    Output: Monthly payment, total interest, total amount paid
+    Example: $300,000 loan at 5.5% for 30 years = $1,703.37/month
+
+  Calculator 4 - Savings Goal Calculator:
+    Input: Goal amount, current savings, months to goal
+    Output: Required monthly savings, time to goal
+
+  Calculator 5 - Tax Calculator:
+    Input: Gross income, capital gains, state, filing status
+    Output: Federal tax, state tax, capital gains tax, after-tax income
+
+
+Page 7: Performance Analytics
+  Tab 1 - Returns Analysis:
+    - YTD returns by asset class (bar chart)
+    - Rolling 12-month returns (line chart)
+
+  Tab 2 - Risk Metrics:
+    - Volatility: 8.5%
+    - Sharpe Ratio: 1.25
+    - Beta: 0.95
+    - Max Drawdown: -12.3%
+
+  Tab 3 - Correlation Matrix:
+    - 4x4 correlation matrix for US Stocks, Intl Stocks, Bonds, Real Estate
+
+  Tab 4 - Historical Comparison:
+    - Multi-year performance comparison (bar chart)
+
+  Tab 5 - Custom Reports:
+    - Report generation with PDF download option
+
+
+Page 8: Risk Analysis
+  Tab 1 - Risk Profile:
+    - Current risk level display
+    - Portfolio risk allocation chart
+    - Risk metrics list
+
+  Tab 2 - Stress Testing:
+    - Interactive sliders for market decline and interest rate
+    - Portfolio impact calculation
+    - Recovery timeline chart
+    Output Example: -20% market decline = -0.5% portfolio impact
+
+  Tab 3 - Scenario Analysis:
+    - Scenario selector (5 economic scenarios)
+    - Impact comparison chart
+    - Portfolio value projection
+    - Recommended actions
+    Output: Recession scenario shows -18.5% portfolio vs -30.0% benchmark
+
+  Tab 4 - Risk Tolerance Assessment:
+    - Current risk score with progress bar
+    - 4-question interactive quiz
+    - Dynamic risk profile calculation
+    - Recommended allocation based on results
+    Output: Score 96/100 = Aggressive profile (80-90% stocks)
+
+  Tab 5 - Hedge Strategies:
+    - 8 selectable hedge options with checkboxes
+    - Simulate hedge impact button
+    - Protection level calculation
+    - Apply hedging with detailed feedback
+    Output: 5 strategies selected = 15% downside protection
+
+
+------------------------------------------------------------------------------
+COMMAND LINE INTERFACE OUTPUT
+------------------------------------------------------------------------------
+
+Command: python3 main.py --cli
+
+Output:
+==================================================
+Financial Intelligence & Investment Planning System
+==================================================
+
+Main Menu:
+1. Portfolio Assessment
+2. Investment Strategy
+3. Financial Report
+4. Get Recommendations
+5. Exit
+
+Select an option (1-5): 1
+Enter Client ID: CLIENT001
+
+Processing portfolio assessment for client CLIENT001...
+[Portfolio assessment output would appear here]
+
+
+------------------------------------------------------------------------------
+API SERVER OUTPUT
+------------------------------------------------------------------------------
+
+Command: python3 main.py --api
+
+Console Output:
+Starting API server on http://localhost:8000
+Press Ctrl+C to stop the server
+INFO:     Started server process
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000
+
+
+------------------------------------------------------------------------------
+TEST OUTPUT
+------------------------------------------------------------------------------
+
+Command: python3 -m pytest tests.py -v
+
+Console Output:
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-7.4.3, pluggy-1.6.0
+collected 10 items
+
+tests.py::TestSampleData::test_client_data_client001 PASSED              [ 10%]
+tests.py::TestSampleData::test_portfolio_calculations PASSED             [ 20%]
+tests.py::TestSampleData::test_strategy_allocation PASSED                [ 30%]
+tests.py::TestRiskAnalysisCalculations::test_stress_test_calculation PASSED [ 40%]
+tests.py::TestRiskAnalysisCalculations::test_risk_tolerance_scoring PASSED [ 50%]
+tests.py::TestRiskAnalysisCalculations::test_hedge_protection_calculation PASSED [ 60%]
+tests.py::TestFinancialCalculators::test_retirement_calculator_basic PASSED [ 70%]
+tests.py::TestFinancialCalculators::test_loan_calculator PASSED          [ 80%]
+tests.py::TestScenarioAnalysis::test_recession_scenario PASSED           [ 90%]
+tests.py::TestScenarioAnalysis::test_boom_scenario PASSED                [100%]
+
+======================== 10 passed, 1 warning in 0.92s ========================
+
+
+Test Report (test_report.html):
+  - Test execution time: 0.92 seconds
+  - Pass rate: 100%
+  - Total tests: 10
+  - Failed tests: 0
+  - Warnings: 1 (non-critical deprecation warning)
+
+
+------------------------------------------------------------------------------
+AI AGENT OUTPUT (WHEN INTEGRATED)
+------------------------------------------------------------------------------
+
+Example Portfolio Assessment Output:
+  Portfolio Summary:
+    Total Value: $450,000
+    Asset Breakdown: 45% US Stocks, 22.5% International, 20% Bonds, 12.5% Real Estate
+
+  Risk Assessment:
+    Volatility: 8.5% (Moderate)
+    Concentration Risk: Low
+    Beta: 0.95 (Slightly less volatile than market)
+
+  Performance Metrics:
+    YTD Return: 9.5%
+    1-Year Return: 12.3%
+    Sharpe Ratio: 1.25 (Good risk-adjusted return)
+
+  Diversification Analysis:
+    Score: 8.5/10
+    Well diversified across asset classes and sectors
+    Geographic exposure: 67.5% US, 32.5% International
+
+  Recommendations:
+    1. Increase international stock allocation to 30%
+    2. Add emerging market bonds for yield enhancement
+    3. Rebalance quarterly to maintain target allocation
+    4. Consider tax-loss harvesting in taxable accounts
+
+
+Example Investment Strategy Output:
+  Financial Goals & Timeline:
+    Primary Goal: Retirement in 25 years
+    Target Amount: $2,000,000
+    Time Horizon: Long-term
+
+  Risk Profile Assessment:
+    Risk Tolerance: Moderate
+    Age: 45 years
+    Investment Experience: Intermediate
+
+  Recommended Asset Allocation:
+    Equities: 65% (US 45%, International 20%)
+    Fixed Income: 25% (Bonds 20%, Cash 5%)
+    Alternatives: 10% (Real Estate, Commodities)
+
+  Investment Vehicle Recommendations:
+    - Vanguard Total Stock Market Index (VTI) - 45%
+    - Vanguard Total International Stock (VXUS) - 20%
+    - Vanguard Total Bond Market (BND) - 20%
+    - Real Estate Investment Trust (VNQ) - 10%
+    - High-Yield Savings Account - 5%
+
+  Implementation Roadmap:
+    Phase 1 (Months 1-3): Set up accounts, initial funding
+    Phase 2 (Months 4-12): Dollar-cost averaging into positions
+    Phase 3 (Year 2+): Quarterly rebalancing, annual review
+
+
+================================================================================
+                         SYSTEM STATISTICS
+================================================================================
+
+Application Metrics:
+  - Total Lines of Code: ~3,500+ lines
+  - Total Python Files: 17 files
+  - AI Agents: 4 agents (Google Gemini 2.0 Flash)
+  - Test Cases: 10 comprehensive tests
+  - Calculators: 5 financial calculators
+  - Dashboard Pages: 8 interactive pages
+  - Tabs/Sections: 25+ organized sections
+
+Performance Metrics:
+  - Streamlit Load Time: < 2 seconds
+  - Test Execution Time: 0.92 seconds
+  - Page Render Time: < 1 second
+  - Calculator Response: Instant
+
+Features Count:
+  - Interactive Charts: 15+ visualizations
+  - Financial Metrics: 20+ calculated metrics
+  - Risk Analysis Tools: 5 analysis methods
+  - Scenario Types: 5 economic scenarios
+  - Hedge Strategies: 8 protective options
+
+Technology Stack:
+  - Frontend: Streamlit 1.28.0+
+  - AI Framework: Agno 0.1.0+
+  - AI Model: Google Gemini 2.0 Flash
+  - Backend: Python 3.11+
+  - Database: SQLite3
+  - Testing: Pytest 7.4.3
+  - API: FastAPI 0.104.0+
+
+
+================================================================================
+                         CONCLUSION
+================================================================================
+
+The Financial Intelligence System provides a comprehensive solution for
+portfolio analysis and investment planning through:
+
+1. AI-Powered Analysis: 4 specialized AI agents using Google Gemini 2.0 Flash
+2. Interactive Interface: Beautiful Streamlit web UI with 8 major pages
+3. Financial Tools: 5 calculators for retirement, loans, investments, savings
+4. Risk Management: Stress testing, scenario analysis, hedge strategies
+5. Performance Tracking: Analytics, metrics, benchmarks, correlations
+6. Testing: 10 comprehensive pytest test cases with 100% pass rate
+
+Current Status:
+  - UI Implementation: Complete and functional
+  - AI Agents: Defined and ready for integration
+  - Testing: All tests passing
+  - Documentation: Comprehensive
+
+Next Steps:
+  - Integrate AI agents with Streamlit UI
+  - Connect to live financial data sources
+  - Implement database storage
+  - Deploy to production environment
+
+================================================================================
+                           END OF DOCUMENT
+================================================================================
