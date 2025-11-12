@@ -1,0 +1,38 @@
+# Wealth Intelligence System - Dependencies
+
+# Core AI Framework
+agno
+
+# Web Framework & UI
+streamlit
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# HTTP & API
+requests>=2.31.0
+
+# AI/LLM Integration
+google-generativeai
+
+# Configuration Management
+python-dotenv>=1.0.0
+
+# Logging
+python-json-logger>=2.0.7
+
+# Data Analysis & Visualization
+pandas>=2.0.0
+numpy>=1.24.0
+plotly>=5.17.0
+
+# Testing
+pytest
+pytest-html
+
+# Code Quality
+black>=23.10.0
+flake8>=6.1.0
+
+# Date/Time utilities
+python-dateutil>=2.8.2
+google-genai
