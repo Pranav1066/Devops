@@ -1,2 +1,1 @@
-# Devops_intelligence
 # Devops
